@@ -1,0 +1,3426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODE GODDESS HQ | Kathleen Marie Raft</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=clash-display@400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mocha-mousse: #A07850;
+            --digital-lavender: #C9B8E8;
+            --neon-coral: #FF6B6B;
+            --aurora-green: #4ECDC4;
+            --deep-space: #0A0A0F;
+            --warm-cream: #FAF3E0;
+            --color-definitions: #C9B8E8;
+            --color-concepts: #6B8CE8;
+            --color-examples: #FFD700;
+            --color-warnings: #FF6B6B;
+            --color-mastered: #4ECDC4;
+            --color-context: #A07850;
+            --bg-primary: #0A0A0F;
+            --bg-secondary: #151520;
+            --bg-tertiary: #1E1E2E;
+            --text-primary: #FAF3E0;
+            --text-secondary: #C9B8E8;
+            --text-muted: #6B6B7B;
+            --glass-bg: rgba(21, 21, 32, 0.7);
+            --glass-border: rgba(201, 184, 232, 0.2);
+            --glow-lavender: 0 0 20px rgba(201, 184, 232, 0.4);
+            --glow-coral: 0 0 20px rgba(255, 107, 107, 0.4);
+            --glow-green: 0 0 20px rgba(78, 205, 196, 0.4);
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #FAF3E0;
+            --bg-secondary: #F5EDE0;
+            --bg-tertiary: #EBE5D8;
+            --text-primary: #0A0A0F;
+            --text-secondary: #4A4A5A;
+            --text-muted: #8A8A9A;
+            --glass-bg: rgba(250, 243, 224, 0.8);
+            --glass-border: rgba(160, 120, 80, 0.3);
+            --glow-lavender: 0 0 15px rgba(201, 184, 232, 0.3);
+            --glow-coral: 0 0 15px rgba(255, 107, 107, 0.3);
+            --glow-green: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Satoshi', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sacred-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 50%, var(--digital-lavender) 1px, transparent 1px),
+                radial-gradient(circle at 80% 50%, var(--neon-coral) 1px, transparent 1px),
+                radial-gradient(circle at 50% 20%, var(--aurora-green) 1px, transparent 1px),
+                radial-gradient(circle at 50% 80%, var(--mocha-mousse) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px, 120px 120px;
+            animation: sacredFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes sacredFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .nebula-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(201, 184, 232, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(78, 205, 196, 0.08) 0%, transparent 60%);
+            animation: nebulaShift 15s ease-in-out infinite alternate;
+        }
+        
+        @keyframes nebulaShift {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-iridescent {
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            grid-template-rows: 80px 1fr;
+            grid-template-areas: 
+                "sidebar topnav"
+                "sidebar main";
+            height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .top-nav {
+            grid-area: topnav;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* FIXED LOGO STYLES */
+        .logo-icon {
+            width: 50px; 
+            height: 50px;
+            position: relative;
+            animation: logoPulse 4s ease-in-out infinite;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .logo-icon::before {
+            content: 'K';
+            z-index: 2;
+        }
+        
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 10px var(--digital-lavender); }
+            50% { box-shadow: 0 0 20px var(--neon-coral); }
+        }
+        
+        .logo-text {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--digital-lavender), var(--neon-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-family: 'Satoshi', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .mode-toggle {
+            width: 60px; 
+            height: 30px;
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-toggle-slider {
+            position: absolute;
+            top: 3px; 
+            left: 3px;
+            width: 24px; 
+            height: 24px;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            border-radius: 50%;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        [data-theme="light"] .mode-toggle-slider {
+            transform: translateX(30px);
+            background: linear-gradient(135deg, var(--mocha-mousse), var(--aurora-green));
+        }
+        
+        .xp-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.2), rgba(78, 205, 196, 0.2));
+            border-radius: 20px;
+            border: 1px solid var(--digital-lavender);
+        }
+        
+        .xp-icon { font-size: 1.2rem; }
+        .xp-text { font-weight: 700; color: var(--digital-lavender); }
+        
+        .kali-avatar {
+            width: 45px; 
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            animation: kaliFloat 3s ease-in-out infinite;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .kali-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            z-index: -1;
+            animation: kaliRotate 10s linear infinite;
+        }
+        
+        @keyframes kaliFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes kaliRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .sidebar {
+            grid-area: sidebar;
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(201, 184, 232, 0.1) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        .nav-section { margin-bottom: 2rem; }
+        
+        .nav-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: -100%;
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 184, 232, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-item:hover::before { left: 100%; }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(201, 184, 232, 0.1);
+            border: 1px solid var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.2), rgba(255, 107, 107, 0.1));
+        }
+        
+        .nav-icon { font-size: 1.25rem; width: 24px; text-align: center; }
+        .nav-text { font-weight: 500; font-size: 0.95rem; }
+        
+        .nav-badge {
+            margin-left: auto;
+            background: var(--neon-coral);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        .main-content {
+            grid-area: main;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .welcome-banner {
+            width: 100%;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+            text-align: center;
+        }
+        
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; 
+            left: -50%;
+            width: 200%; 
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--digital-lavender), transparent, var(--neon-coral), transparent, var(--aurora-green), transparent);
+            animation: auroraRotate 20s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes auroraRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .welcome-content { position: relative; z-index: 2; }
+        
+        .welcome-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--digital-lavender), var(--neon-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-mantra {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--digital-lavender);
+            text-shadow: 0 0 20px rgba(201, 184, 232, 0.5);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .welcome-dedication {
+            font-size: 0.9rem;
+            color: var(--neon-coral);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .current-date {
+            position: absolute;
+            top: 1.5rem; 
+            right: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, minmax(200px, auto));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .bento-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .bento-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--glow-lavender);
+            border-color: var(--digital-lavender);
+        }
+        
+        .bento-card.large { grid-column: span 2; grid-row: span 2; }
+        .bento-card.medium { grid-column: span 2; }
+        .bento-card.small { grid-column: span 1; }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .card-icon { font-size: 1.5rem; opacity: 0.8; }
+        .card-content { position: relative; z-index: 2; }
+        
+        .sacred-geometry-bg {
+            position: absolute;
+            bottom: -20px; 
+            right: -20px;
+            width: 150px; 
+            height: 150px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .focus-lesson {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--digital-lavender);
+            margin-bottom: 0.5rem;
+        }
+        
+        .focus-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .focus-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .start-btn {
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(201, 184, 232, 0.6);
+        }
+        
+        .streak-display { text-align: center; padding: 1rem 0; }
+        
+        .streak-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B, #FFD93D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .streak-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        .flame-animation {
+            font-size: 2.5rem;
+            animation: flameFlicker 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes flameFlicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+        
+        .xp-level { text-align: center; margin-bottom: 1rem; }
+        
+        .level-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .level-name {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.25rem;
+            color: var(--aurora-green);
+            margin-top: 0.25rem;
+        }
+        
+        .xp-bar-container {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            border-radius: 6px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .xp-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .xp-text-small {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .progress-rings {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+        }
+        
+        .progress-ring-item { text-align: center; }
+        .ring-svg { transform: rotate(-90deg); }
+        .ring-circle {
+            fill: none;
+            stroke: var(--bg-tertiary);
+            stroke-width: 4;
+        }
+        .ring-progress {
+            fill: none;
+            stroke: url(#ringGradient);
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease;
+        }
+        .ring-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .quick-action-btn {
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+        }
+        
+        .quick-action-btn:hover {
+            background: rgba(201, 184, 232, 0.2);
+            border-color: var(--digital-lavender);
+            transform: translateX(5px);
+        }
+        
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border-left: 3px solid var(--digital-lavender);
+        }
+        
+        .schedule-date {
+            text-align: center;
+            min-width: 50px;
+        }
+        
+        .schedule-day {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        
+        .schedule-num {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--digital-lavender);
+        }
+        
+        .schedule-content { flex: 1; }
+        .schedule-title { font-weight: 600; font-size: 0.9rem; }
+        .schedule-time { font-size: 0.75rem; color: var(--text-muted); }
+        
+        .quote-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        
+        .quote-author {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .section-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-icon { font-size: 1.5rem; }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .course-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .course-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.3), rgba(255, 107, 107, 0.1));
+            position: relative;
+        }
+        
+        .course-code {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--digital-lavender);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .course-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        
+        .course-progress { padding: 1.5rem; }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--digital-lavender), var(--aurora-green));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 1.5rem;
+            padding: 0 1.5rem 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .notes-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            height: calc(100vh - 200px);
+        }
+        
+        .notes-sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .notes-filter { margin-bottom: 1.5rem; }
+        
+        .filter-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-option {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-option:hover, .filter-option.active {
+            background: rgba(201, 184, 232, 0.2);
+            color: var(--digital-lavender);
+        }
+        
+        .color-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-lavender { background: var(--color-definitions); }
+        .dot-blue { background: var(--color-concepts); }
+        .dot-gold { background: var(--color-examples); }
+        .dot-coral { background: var(--color-warnings); }
+        .dot-green { background: var(--color-mastered); }
+        .dot-mocha { background: var(--color-context); }
+        
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .note-item {
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .note-item:hover, .note-item.active {
+            background: rgba(201, 184, 232, 0.1);
+            border-left-color: var(--digital-lavender);
+            transform: translateX(5px);
+        }
+        
+        .note-item.mastered { border-left-color: var(--aurora-green); }
+        
+        .note-week {
+            font-size: 0.75rem;
+            color: var(--digital-lavender);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+        
+        .note-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .note-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .note-content-area {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .note-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+        
+        .note-tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .note-tab:hover, .note-tab.active {
+            background: rgba(201, 184, 232, 0.2);
+            color: var(--digital-lavender);
+        }
+        
+        .note-view { display: none; }
+        .note-view.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cornell-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: 1fr auto;
+            gap: 1.5rem;
+            min-height: 600px;
+        }
+        
+        .cornell-cues {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-right: 2px solid var(--digital-lavender);
+        }
+        
+        .cornell-notes {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .cornell-summary {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(201, 184, 232, 0.1));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-top: 3px solid var(--aurora-green);
+        }
+        
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .mindmap-container {
+            position: relative;
+            min-height: 600px;
+            background: radial-gradient(circle at center, rgba(201, 184, 232, 0.05) 0%, transparent 70%);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .mindmap-center {
+            position: absolute;
+            top: 50%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px; 
+            height: 150px;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: var(--glow-lavender);
+            z-index: 10;
+        }
+        
+        .mindmap-node {
+            position: absolute;
+            padding: 1rem 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            max-width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .mindmap-node:hover {
+            transform: scale(1.05);
+            border-color: var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .mindmap-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--digital-lavender), transparent);
+            transform-origin: left center;
+        }
+        
+        .outline-content {
+            font-family: 'Satoshi', sans-serif;
+            line-height: 1.8;
+        }
+        
+        .outline-h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--digital-lavender);
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--glass-border);
+        }
+        
+        .outline-h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 1.25rem 0 0.75rem;
+            padding-left: 1rem;
+        }
+        
+        .outline-h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 1rem 0 0.5rem;
+            padding-left: 2rem;
+        }
+        
+        .outline-text {
+            padding-left: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .outline-code {
+            font-family: 'Space Mono', monospace;
+            background: var(--bg-primary);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--color-examples);
+            font-size: 0.9em;
+        }
+        
+        .color-coded {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-coded::before {
+            content: '';
+            position: absolute;
+            left: 0; 
+            top: 0; 
+            bottom: 0;
+            width: 4px;
+        }
+        
+        .color-coded.definitions { background: rgba(201, 184, 232, 0.1); }
+        .color-coded.definitions::before { background: var(--color-definitions); }
+        .color-coded.concepts { background: rgba(107, 140, 232, 0.1); }
+        .color-coded.concepts::before { background: var(--color-concepts); }
+        .color-coded.examples { background: rgba(255, 215, 0, 0.1); }
+        .color-coded.examples::before { background: var(--color-examples); }
+        .color-coded.warnings { background: rgba(255, 107, 107, 0.1); }
+        .color-coded.warnings::before { background: var(--color-warnings); }
+        .color-coded.mastered { background: rgba(78, 205, 196, 0.1); }
+        .color-coded.mastered::before { background: var(--color-mastered); }
+        .color-coded.context { background: rgba(160, 120, 80, 0.1); }
+        .color-coded.context::before { background: var(--color-context); }
+        
+        .coded-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .coded-label.definitions { color: var(--color-definitions); }
+        .coded-label.concepts { color: var(--color-concepts); }
+        .coded-label.examples { color: var(--color-examples); }
+        .coded-label.warnings { color: var(--color-warnings); }
+        .coded-label.mastered { color: var(--color-mastered); }
+        .coded-label.context { color: var(--color-context); }
+        
+        .code-block {
+            background: #1E1E2E;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Space Mono', monospace;
+            overflow-x: auto;
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+        
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .code-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .code-dot.red { background: #FF5F56; }
+        .code-dot.yellow { background: #FFBD2E; }
+        .code-dot.green { background: #27C93F; }
+        
+        .code-lang {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        
+        .code-content { line-height: 1.6; font-size: 0.9rem; }
+        .code-keyword { color: #FF6B6B; }
+        .code-function { color: #4ECDC4; }
+        .code-string { color: #FFD93D; }
+        .code-comment { color: #6B6B7B; font-style: italic; }
+        .code-number { color: #C9B8E8; }
+        
+        .key-takeaway {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(201, 184, 232, 0.1));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--aurora-green);
+        }
+        
+        .common-mistakes {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(201, 184, 232, 0.1));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--neon-coral);
+        }
+        
+        .practice-exercise {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(201, 184, 232, 0.1));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--color-examples);
+        }
+        
+        .section-header-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .flashcard {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .flashcard.flipped { transform: rotateY(180deg); }
+        
+        .flashcard-face {
+            position: absolute;
+            width: 100%; 
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.2), rgba(78, 205, 196, 0.2));
+        }
+        
+        .flashcard-question {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .flashcard-answer {
+            font-size: 1.25rem;
+            text-align: center;
+            color: var(--digital-lavender);
+        }
+        
+        .flashcard-hint {
+            position: absolute;
+            bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .flashcard-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .control-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success { background: var(--aurora-green); color: white; }
+        .btn-fail { background: var(--neon-coral); color: white; }
+        
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .quiz-container { max-width: 800px; margin: 0 auto; }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .quiz-question {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border-left: 4px solid var(--digital-lavender);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .quiz-option {
+            padding: 1rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--digital-lavender);
+            background: rgba(201, 184, 232, 0.1);
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--aurora-green);
+            background: rgba(78, 205, 196, 0.2);
+        }
+        
+        .quiz-option.wrong {
+            border-color: var(--neon-coral);
+            background: rgba(255, 107, 107, 0.2);
+        }
+        
+        .option-letter {
+            width: 36px; 
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .temple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .temple-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .temple-card::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+        }
+        
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(53, 1fr);
+            gap: 3px;
+            margin-top: 1rem;
+        }
+        
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 2px;
+            background: var(--bg-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .heatmap-cell.level-1 { background: rgba(201, 184, 232, 0.3); }
+        .heatmap-cell.level-2 { background: rgba(201, 184, 232, 0.5); }
+        .heatmap-cell.level-3 { background: rgba(201, 184, 232, 0.7); }
+        .heatmap-cell.level-4 { background: var(--digital-lavender); }
+        
+        .stamp-collection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stamp {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .stamp.unlocked {
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.3), rgba(255, 107, 107, 0.2));
+            box-shadow: var(--glow-lavender);
+            animation: stampPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes stampPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .stamp.locked {
+            opacity: 0.3;
+            filter: grayscale(1);
+        }
+        
+        .destiny-header {
+            text-align: center;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .destiny-mantra {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--digital-lavender);
+            text-shadow: 0 0 30px rgba(201, 184, 232, 0.5);
+            margin-bottom: 1rem;
+        }
+        
+        .destiny-dedication {
+            font-size: 1.25rem;
+            color: var(--neon-coral);
+            font-weight: 600;
+        }
+        
+        .destiny-progress {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--aurora-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 1rem;
+        }
+        
+        .circuit-board {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            margin: 2rem 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .circuit-path {
+            stroke: var(--bg-tertiary);
+            stroke-width: 4;
+            fill: none;
+        }
+        
+        .circuit-path.active {
+            stroke: url(#circuitGradient);
+            stroke-width: 4;
+            filter: drop-shadow(0 0 10px var(--digital-lavender));
+        }
+        
+        .circuit-node { cursor: pointer; transition: all 0.3s ease; }
+        .circuit-node:hover { transform: scale(1.2); }
+        
+        .node-completed {
+            fill: var(--aurora-green);
+            filter: drop-shadow(0 0 15px var(--aurora-green));
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+        
+        .node-current {
+            fill: var(--digital-lavender);
+            filter: drop-shadow(0 0 20px var(--digital-lavender));
+            animation: nodePulse 1s ease-in-out infinite;
+        }
+        
+        .node-locked {
+            fill: var(--bg-tertiary);
+            stroke: var(--text-muted);
+            stroke-width: 2;
+        }
+        
+        @keyframes nodePulse {
+            0%, 100% { r: 12; }
+            50% { r: 15; }
+        }
+        
+        .tarot-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .tarot-card {
+            width: 200px;
+            height: 320px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            cursor: pointer;
+        }
+        
+        .tarot-card:hover {
+            transform: translateY(-20px) rotateY(10deg);
+        }
+        
+        .tarot-face {
+            position: absolute;
+            width: 100%; 
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            background: linear-gradient(135deg, 
+                rgba(201, 184, 232, 0.1) 0%, 
+                rgba(255, 107, 107, 0.05) 50%, 
+                rgba(78, 205, 196, 0.1) 100%),
+                var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+            box-shadow: var(--glow-lavender);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .tarot-back {
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            transform: rotateY(180deg);
+        }
+        
+        .tarot-card.flipped { transform: rotateY(180deg); }
+        .tarot-card.revealed { transform: rotateY(0deg); }
+        
+        .tarot-symbol {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tarot-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tarot-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .skill-tree-container {
+            width: 100%;
+            height: 700px;
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: auto;
+        }
+        
+        .skill-node {
+            position: absolute;
+            width: 120px;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+        
+        .skill-node.unlocked {
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.3), rgba(78, 205, 196, 0.2));
+            border-color: var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .skill-node.mastered {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.4), rgba(201, 184, 232, 0.3));
+            border-color: var(--aurora-green);
+            box-shadow: var(--glow-green);
+        }
+        
+        .skill-connector {
+            position: absolute;
+            height: 2px;
+            background: var(--glass-border);
+            transform-origin: left center;
+        }
+        
+        .skill-connector.active {
+            background: linear-gradient(90deg, var(--digital-lavender), var(--aurora-green));
+            box-shadow: 0 0 10px var(--digital-lavender);
+        }
+        
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 200px);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(201, 184, 232, 0.2), rgba(0,0,0,0.3));
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .chat-avatar {
+            width: 50px; 
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes avatarGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--digital-lavender); }
+            50% { box-shadow: 0 0 40px var(--neon-coral); }
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 1rem 1.5rem;
+            border-radius: 18px;
+            animation: messageSlide 0.3s ease;
+        }
+        
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message.oracle {
+            align-self: flex-start;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--glass-border);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-family: 'Satoshi', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .chat-send {
+            width: 50px; 
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral));
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .chat-send:hover {
+            transform: scale(1.1);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .quick-prompts {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0 1.5rem 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-prompt {
+            padding: 0.5rem 1rem;
+            background: rgba(201, 184, 232, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-prompt:hover {
+            background: rgba(201, 184, 232, 0.3);
+            border-color: var(--digital-lavender);
+        }
+        
+        .reflection-container { max-width: 900px; margin: 0 auto; }
+        
+        .prompt-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--digital-lavender);
+            transition: all 0.3s ease;
+        }
+        
+        .prompt-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .prompt-question {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--digital-lavender);
+            margin-bottom: 1rem;
+        }
+        
+        .reflection-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Satoshi', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .reflection-textarea:focus {
+            outline: none;
+            border-color: var(--digital-lavender);
+            box-shadow: var(--glow-lavender);
+        }
+        
+        .mood-tracker {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .mood-option {
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+        
+        .mood-option:hover, .mood-option.selected {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        .aurora-wave {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            background: radial-gradient(circle at center, rgba(201, 184, 232, 0.3), transparent);
+            animation: auroraRipple 1s ease-out forwards;
+        }
+        
+        @keyframes auroraRipple {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: scale(2); }
+        }
+        
+        .celebration-overlay {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.8);
+        }
+        
+        .celebration-overlay.active {
+            display: flex;
+            animation: celebrationFade 3s ease-out forwards;
+        }
+        
+        @keyframes celebrationFade {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        .celebration-content {
+            text-align: center;
+            animation: celebrationScale 0.5s ease-out;
+        }
+        
+        @keyframes celebrationScale {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .celebration-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: iconBounce 1s ease infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .celebration-text {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--digital-lavender);
+        }
+        
+        @media (max-width: 1200px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .bento-card.large {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+                grid-template-areas: 
+                    "topnav"
+                    "sidebar"
+                    "main";
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 1rem;
+            }
+            
+            .nav-section {
+                display: flex;
+                margin-bottom: 0;
+                margin-right: 2rem;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bento-card.large, .bento-card.medium {
+                grid-column: span 1;
+            }
+            
+            .notes-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cornell-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease; }
+        .slide-up { animation: slideUp 0.5s ease; }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .iridescent-border {
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, var(--digital-lavender), var(--neon-coral), var(--aurora-green)) 1;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Background Effects -->
+    <div class="sacred-bg"></div>
+    <div class="nebula-bg"></div>
+    <div class="stars" id="starField"></div>
+    
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <div class="celebration-icon" id="celebrationIcon">👑</div>
+            <div class="celebration-text" id="celebrationText">LEVEL UP!</div>
+        </div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo-section">
+                <!-- FIXED LOGO - Now shows white "K" on gradient background -->
+                <div class="logo-icon">K</div>
+                <div class="logo-text">CODE GODDESS HQ</div>
+            </div>
+            
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search your cosmic knowledge...">
+            </div>
+            
+            <div class="top-nav-right">
+                <div class="mode-toggle" id="modeToggle">
+                    <div class="mode-toggle-slider"></div>
+                </div>
+                
+                <div class="xp-display">
+                    <span class="xp-icon">⚡</span>
+                    <span class="xp-text">Level 3: Syntax Seeker</span>
+                </div>
+                
+                <div class="kali-avatar" id="kaliAvatar" title="KALI - Kathleen's AI Learning Intelligence">
+                    ✨
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="nav-section">
+                <div class="nav-title">Command Center</div>
+                <div class="nav-item active" data-section="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </div>
+                <div class="nav-item" data-section="courses">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">My Courses</span>
+                </div>
+                <div class="nav-item" data-section="notes">
+                    <span class="nav-icon">📓</span>
+                    <span class="nav-text">Notes Hub</span>
+                    <span class="nav-badge">32</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Study Tools</div>
+                <div class="nav-item" data-section="flashcards">
+                    <span class="nav-icon">🗂️</span>
+                    <span class="nav-text">Flashcards</span>
+                </div>
+                <div class="nav-item" data-section="quizzes">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Quiz Challenge</span>
+                </div>
+                <div class="nav-item" data-section="schedule">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Schedule</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Progress & Path</div>
+                <div class="nav-item" data-section="progress">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Progress Temple</span>
+                </div>
+                <div class="nav-item" data-section="destiny">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Destiny Map</span>
+                </div>
+                <div class="nav-item" data-section="resources">
+                    <span class="nav-icon">🔗</span>
+                    <span class="nav-text">Resource Library</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Support & Self</div>
+                <div class="nav-item" data-section="oracle">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Oracle Chat</span>
+                </div>
+                <div class="nav-item" data-section="reflection">
+                    <span class="nav-icon">🪞</span>
+                    <span class="nav-text">Reflection Lounge</span>
+                </div>
+                <div class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Sacred Settings</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HOME DASHBOARD -->
+            <section id="home" class="section active">
+                <div class="welcome-banner">
+                    <div class="current-date" id="currentDate"></div>
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">Welcome back, Kathleen 👑</h1>
+                        <p class="welcome-mantra">"Be who your younger self needed. Set up the future for you to be proud of — for yourself, for Zoë, and for Kylie. 💞💗"</p>
+                        <p class="welcome-dedication">For Zoë and Kylie 💞💗</p>
+                    </div>
+                </div>
+                
+                <div class="bento-grid">
+                    <!-- Today's Focus -->
+                    <div class="bento-card medium">
+                        <div class="card-header">
+                            <h3 class="card-title">Today's Focus</h3>
+                            <span class="card-icon">🎯</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="focus-lesson">Lesson 4: Introduction to Variables</div>
+                            <p style="color: var(--text-muted); margin-bottom: 1rem;">Master the art of storing and manipulating data in Python</p>
+                            <div class="focus-meta">
+                                <span>⏱️ 45 min</span>
+                                <span>📊 Week 1, Day 4</span>
+                                <span>🔥 Priority: High</span>
+                            </div>
+                            <button class="start-btn" onclick="startLesson()">Start Learning ✨</button>
+                        </div>
+                        <svg class="sacred-geometry-bg" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--digital-lavender)" stroke-width="0.5" opacity="0.3"/>
+                            <circle cx="50" cy="50" r="30" fill="none" stroke="var(--neon-coral)" stroke-width="0.5" opacity="0.3"/>
+                            <circle cx="50" cy="50" r="20" fill="none" stroke="var(--aurora-green)" stroke-width="0.5" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Sacred Streak -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Sacred Streak</h3>
+                            <span class="card-icon">🔥</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="streak-display">
+                                <div class="flame-animation">🔥</div>
+                                <div class="streak-number">7</div>
+                                <div class="streak-label">Days Strong</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quantum XP -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Quantum XP</h3>
+                            <span class="card-icon">⚡</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="xp-level">
+                                <div class="level-title">Current Level</div>
+                                <div class="level-name">Syntax Seeker</div>
+                            </div>
+                            <div class="xp-bar-container">
+                                <div class="xp-bar-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="xp-text-small">650 / 1000 XP to next level</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weekly Progress -->
+                    <div class="bento-card medium">
+                        <div class="card-header">
+                            <h3 class="card-title">Weekly Progress</h3>
+                            <span class="card-icon">📈</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="progress-rings">
+                                <div class="progress-ring-item">
+                                    <svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60">
+                                        <defs>
+                                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#C9B8E8"/>
+                                                <stop offset="100%" style="stop-color:#4ECDC4"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle class="ring-circle" cx="30" cy="30" r="26"/>
+                                        <circle class="ring-progress" cx="30" cy="30" r="26" 
+                                            stroke-dasharray="163.36" stroke-dashoffset="40"/>
+                                    </svg>
+                                    <div class="ring-label">Lesson 1</div>
+                                </div>
+                                <div class="progress-ring-item">
+                                    <svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle class="ring-circle" cx="30" cy="30" r="26"/>
+                                        <circle class="ring-progress" cx="30" cy="30" r="26" 
+                                            stroke-dasharray="163.36" stroke-dashoffset="0"/>
+                                    </svg>
+                                    <div class="ring-label">Lesson 2</div>
+                                </div>
+                                <div class="progress-ring-item">
+                                    <svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle class="ring-circle" cx="30" cy="30" r="26"/>
+                                        <circle class="ring-progress" cx="30" cy="30" r="26" 
+                                            stroke-dasharray="163.36" stroke-dashoffset="0"/>
+                                    </svg>
+                                    <div class="ring-label">Lesson 3</div>
+                                </div>
+                                <div class="progress-ring-item">
+                                    <svg class="ring-svg" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle class="ring-circle" cx="30" cy="30" r="26"/>
+                                        <circle class="ring-progress" cx="30" cy="30" r="26" 
+                                            stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+                                    </svg>
+                                    <div class="ring-label">Lesson 4</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Notes -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Quick Note</h3>
+                            <span class="card-icon">📝</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="createNote()">
+                                    <span>✨</span> New Note
+                                </button>
+                                <button class="quick-action-btn" onclick="openVoiceMemo()">
+                                    <span>🎙️</span> Voice Memo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Oracle Preview -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Ask Oracle</h3>
+                            <span class="card-icon">🔮</span>
+                        </div>
+                        <div class="card-content">
+                            <input type="text" placeholder="Ask anything..." 
+                                style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--bg-tertiary); color: var(--text-primary); margin-bottom: 0.75rem;">
+                            <button class="quick-action-btn" style="width: 100%; justify-content: center;" onclick="askOracle()">
+                                <span>💬</span> Get Wisdom
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Resource Spotlight -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Daily Resource</h3>
+                            <span class="card-icon">📖</span>
+                        </div>
+                        <div class="card-content">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">Python Official Docs</div>
+                            <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem;">Variables and Data Types</p>
+                            <button class="quick-action-btn" style="width: 100%;">
+                                <span>🔗</span> Open Resource
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Schedule -->
+                    <div class="bento-card medium">
+                        <div class="card-header">
+                            <h3 class="card-title">Upcoming</h3>
+                            <span class="card-icon">📅</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="schedule-item">
+                                <div class="schedule-date">
+                                    <div class="schedule-day">Today</div>
+                                    <div class="schedule-num">12</div>
+                                </div>
+                                <div class="schedule-content">
+                                    <div class="schedule-title">Variables & Data Types</div>
+                                    <div class="schedule-time">2:00 PM - 3:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-date">
+                                    <div class="schedule-day">Tomorrow</div>
+                                    <div class="schedule-num">13</div>
+                                </div>
+                                <div class="schedule-content">
+                                    <div class="schedule-title">Working with Text</div>
+                                    <div class="schedule-time">10:00 AM - 11:30 AM</div>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-date">
+                                    <div class="schedule-day">Fri</div>
+                                    <div class="schedule-num">14</div>
+                                </div>
+                                <div class="schedule-content">
+                                    <div class="schedule-title">Working with Numbers</div>
+                                    <div class="schedule-time">2:00 PM - 3:30 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Motivational Quote -->
+                    <div class="bento-card small">
+                        <div class="card-header">
+                            <h3 class="card-title">Daily Wisdom</h3>
+                            <span class="card-icon">💫</span>
+                        </div>
+                        <div class="card-content">
+                            <p class="quote-text">"Code is like humor. When you have to explain it, it's bad."</p>
+                            <p class="quote-author">— Cory House</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- NOTES HUB -->
+            <section id="notes" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📓</span> Notes Hub</h2>
+                </div>
+                
+                <div class="notes-container">
+                    <div class="notes-sidebar">
+                        <div class="notes-filter">
+                            <div class="filter-title">Filter by Week</div>
+                            <div class="filter-options">
+                                <div class="filter-option active" data-week="all">All Weeks</div>
+                                <div class="filter-option" data-week="1">Week 1: First Program</div>
+                                <div class="filter-option" data-week="2">Week 2: Core Foundations</div>
+                                <div class="filter-option" data-week="3">Week 3: Decisions & Loops</div>
+                                <div class="filter-option" data-week="4">Week 4: Python Summary</div>
+                            </div>
+                        </div>
+                        
+                        <div class="notes-filter">
+                            <div class="filter-title">Color Coding</div>
+                            <div class="filter-options">
+                                <div class="filter-option"><span class="color-dot dot-lavender"></span> Definitions</div>
+                                <div class="filter-option"><span class="color-dot dot-blue"></span> Core Concepts</div>
+                                <div class="filter-option"><span class="color-dot dot-gold"></span> Examples</div>
+                                <div class="filter-option"><span class="color-dot dot-coral"></span> Warnings</div>
+                                <div class="filter-option"><span class="color-dot dot-green"></span> Mastered</div>
+                                <div class="filter-option"><span class="color-dot dot-mocha"></span> Context</div>
+                            </div>
+                        </div>
+                        
+                        <div class="notes-list" id="notesList">
+                            <!-- Week 1 Lessons -->
+                            <div class="note-item" data-week="1" data-lesson="1" onclick="loadNote(1, 1)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Welcome to PY101</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 15 min</span>
+                                    <span>✓ Completed</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="1" data-lesson="2" onclick="loadNote(1, 2)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Writing Your First Program</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 30 min</span>
+                                    <span>✓ Completed</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="1" data-lesson="3" onclick="loadNote(1, 3)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Unlocking print() Power-ups</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 25 min</span>
+                                    <span>✓ Completed</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item active" data-week="1" data-lesson="4" onclick="loadNote(1, 4)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Introduction to Variables</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 45 min</span>
+                                    <span>🎯 Current</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="1" data-lesson="5" onclick="loadNote(1, 5)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Working with Text</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 40 min</span>
+                                    <span>○ Pending</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="1" data-lesson="6" onclick="loadNote(1, 6)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Working with Numbers</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 50 min</span>
+                                    <span>○ Pending</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="1" data-lesson="7" onclick="loadNote(1, 7)">
+                                <div class="note-week">Week 1</div>
+                                <div class="note-title">Modeling Real-World Calculations</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 45 min</span>
+                                    <span>○ Pending</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 2 Lessons -->
+                            <div class="note-item" data-week="2" data-lesson="1" onclick="loadNote(2, 1)">
+                                <div class="note-week">Week 2</div>
+                                <div class="note-title">Division Modes: / vs //</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 35 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="2" data-lesson="2" onclick="loadNote(2, 2)">
+                                <div class="note-week">Week 2</div>
+                                <div class="note-title">Modulo in Practice</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 40 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="2" data-lesson="5" onclick="loadNote(2, 5)">
+                                <div class="note-week">Week 2</div>
+                                <div class="note-title">Getting Input from Users</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 30 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="2" data-lesson="8" onclick="loadNote(2, 8)">
+                                <div class="note-week">Week 2</div>
+                                <div class="note-title">Functions I: Define & Call</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 50 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 3 Lessons -->
+                            <div class="note-item" data-week="3" data-lesson="1" onclick="loadNote(3, 1)">
+                                <div class="note-week">Week 3</div>
+                                <div class="note-title">If/Else Statements</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 45 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="3" data-lesson="7" onclick="loadNote(3, 7)">
+                                <div class="note-week">Week 3</div>
+                                <div class="note-title">For Loops and range()</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 55 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 4 Lessons -->
+                            <div class="note-item" data-week="4" data-lesson="1" onclick="loadNote(4, 1)">
+                                <div class="note-week">Week 4</div>
+                                <div class="note-title">String Indexing & Slicing</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 40 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                            
+                            <div class="note-item" data-week="4" data-lesson="3" onclick="loadNote(4, 3)">
+                                <div class="note-week">Week 4</div>
+                                <div class="note-title">Lists I: Creating Lists</div>
+                                <div class="note-meta">
+                                    <span>⏱️ 35 min</span>
+                                    <span>○ Locked</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="note-content-area" id="noteContent">
+                        <div class="note-tabs">
+                            <div class="note-tab active" data-tab="cornell" onclick="switchTab('cornell')">
+                                <span>📋</span> Cornell Style
+                            </div>
+                            <div class="note-tab" data-tab="mindmap" onclick="switchTab('mindmap')">
+                                <span>🕸️</span> Mind Map
+                            </div>
+                            <div class="note-tab" data-tab="outline" onclick="switchTab('outline')">
+                                <span>📑</span> Outline
+                            </div>
+                        </div>
+                        
+                        <!-- CORNELL VIEW -->
+                        <div class="note-view active" id="cornellView">
+                            <div style="margin-bottom: 1.5rem;">
+                                <h2 style="font-family: 'Poppins', sans-serif; font-size: 1.75rem; margin-bottom: 0.5rem;">Introduction to Variables</h2>
+                                <div style="display: flex; gap: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+                                    <span>📅 Week 1, Lesson 4</span>
+                                    <span>⏱️ 45 min read</span>
+                                    <span>📊 Intermediate</span>
+                                    <span style="color: var(--aurora-green);">✓ Mastered</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cornell-layout">
+                                <div class="cornell-cues">
+                                    <div class="section-label">Cues & Questions</div>
+                                    <ul style="list-style: none; line-height: 2;">
+                                        <li>🤔 What is a variable?</li>
+                                        <li>🤔 Naming rules?</li>
+                                        <li>🤔 Assignment operator?</li>
+                                        <li>🤔 Dynamic typing?</li>
+                                        <li>🤔 Best practices?</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="cornell-notes">
+                                    <div class="section-label">Notes</div>
+                                    
+                                    <div class="color-coded definitions">
+                                        <div class="coded-label definitions">
+                                            <span>📖</span> DEFINITION
+                                        </div>
+                                        <p style="margin-bottom: 1rem;"><strong>Variable:</strong> A named container that stores data in memory. Think of it as a labeled box where you can store values that can change (vary) during program execution.</p>
+                                        <p><strong>Assignment Operator (=):</strong> The equals sign in Python is the assignment operator. It takes the value on the right and stores it in the variable name on the left.</p>
+                                    </div>
+                                    
+                                    <div class="color-coded concepts">
+                                        <div class="coded-label concepts">
+                                            <span>💡</span> CORE CONCEPT
+                                        </div>
+                                        <p style="margin-bottom: 1rem;"><strong>Dynamic Typing:</strong> Python is dynamically typed, meaning you don't need to declare the type of a variable. Python figures it out automatically based on the value you assign.</p>
+                                        <p>This makes Python flexible but requires you to be mindful of what type of data each variable holds.</p>
+                                    </div>
+                                    
+                                    <div class="color-coded examples">
+                                        <div class="coded-label examples">
+                                            <span>💻</span> CODE EXAMPLE
+                                        </div>
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-dot red"></span>
+                                                <span class="code-dot yellow"></span>
+                                                <span class="code-dot green"></span>
+                                                <span class="code-lang">Python</span>
+                                            </div>
+                                            <div class="code-content">
+                                                <span class="code-comment"># Creating variables</span><br>
+                                                <span class="code-keyword">name</span> = <span class="code-string">"Kathleen"</span>  <span class="code-comment"># String variable</span><br>
+                                                <span class="code-keyword">age</span> = <span class="code-number">25</span>  <span class="code-comment"># Integer variable</span><br>
+                                                <span class="code-keyword">height</span> = <span class="code-number">5.6</span>  <span class="code-comment"># Float variable</span><br>
+                                                <span class="code-keyword">is_student</span> = <span class="code-keyword">True</span>  <span class="code-comment"># Boolean variable</span><br><br>
+                                                <span class="code-comment"># Reassigning variables</span><br>
+                                                <span class="code-keyword">age</span> = <span class="code-number">26</span>  <span class="code-comment"># Now age is 26</span><br><br>
+                                                <span class="code-comment"># Multiple assignment</span><br>
+                                                <span class="code-keyword">x</span>, <span class="code-keyword">y</span>, <span class="code-keyword">z</span> = <span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="color-coded warnings">
+                                        <div class="coded-label warnings">
+                                            <span>⚠️</span> WARNING
+                                        </div>
+                                        <p style="margin-bottom: 0.5rem;"><strong>Common Mistake:</strong> Using reserved keywords as variable names will cause syntax errors.</p>
+                                        <p style="margin-bottom: 0.5rem;"><strong>Reserved keywords:</strong> if, else, while, for, class, def, return, import, etc.</p>
+                                        <p><strong>Case Sensitivity:</strong> <code>name</code> and <code>Name</code> are two different variables in Python!</p>
+                                    </div>
+                                    
+                                    <div class="color-coded context">
+                                        <div class="coded-label context">
+                                            <span>🌍</span> REAL WORLD CONTEXT
+                                        </div>
+                                        <p>Variables are everywhere in real-world applications:</p>
+                                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                            <li>Banking apps store account balances in variables</li>
+                                            <li>Social media stores usernames and post counts</li>
+                                            <li>E-commerce sites track cart totals and inventory</li>
+                                            <li>Games track player scores and health points</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="cornell-summary">
+                                    <div class="section-label">Summary</div>
+                                    <p>Variables are fundamental to programming - they're how we store and manipulate data. Remember: use descriptive names, follow naming conventions (snake_case), avoid reserved keywords, and leverage Python's dynamic typing. Practice creating variables for different data types and reassigning values.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="key-takeaway">
+                                <div style="display: flex; align-items: center; margin-bottom: 0.75rem;">
+                                    <span class="section-header-icon">🎯</span>
+                                    <strong>Key Takeaway</strong>
+                                </div>
+                                <p>Variables are named memory locations that store data. Use the assignment operator (=) to create them. Choose descriptive names using snake_case. Python's dynamic typing means variables can hold any type of data and change types during execution.</p>
+                            </div>
+                            
+                            <div class="common-mistakes">
+                                <div style="display: flex; align-items: center; margin-bottom: 0.75rem;">
+                                    <span class="section-header-icon">🚫</span>
+                                    <strong>Common Mistakes to Avoid</strong>
+                                </div>
+                                <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                                    <li>Starting variable names with numbers (e.g., <code>1st_name</code> is invalid)</li>
+                                    <li>Using spaces in variable names (use underscores instead)</li>
+                                    <li>Forgetting that Python is case-sensitive</li>
+                                    <li>Using reserved keywords as variable names</li>
+                                    <li>Not initializing variables before using them</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="practice-exercise">
+                                <div style="display: flex; align-items: center; margin-bottom: 0.75rem;">
+                                    <span class="section-header-icon">✨</span>
+                                    <strong>Try This Practice Exercise</strong>
+                                </div>
+                                <p style="margin-bottom: 1rem;">Create a program that stores your name, age, favorite color, and whether you like Python (True/False) in separate variables. Then print them all out with descriptive messages.</p>
+                                <div class="code-block">
+                                    <div class="code-content">
+                                        <span class="code-comment"># Your solution here:</span><br>
+                                        <span class="code-comment"># Hint: Use print() with f-strings for nice formatting!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- MIND MAP VIEW -->
+                        <div class="note-view" id="mindmapView">
+                            <div style="margin-bottom: 1.5rem;">
+                                <h2 style="font-family: 'Clash Display', sans-serif; font-size: 1.75rem;">Variables - Mind Map</h2>
+                            </div>
+                            
+                            <div class="mindmap-container">
+                                <div class="mindmap-center">
+                                    <div>
+                                        <div style="font-size: 2rem;">📦</div>
+                                        <div style="font-size: 0.9rem;">Variables</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="top: 10%; left: 10%;">
+                                    <div style="color: var(--color-definitions); font-weight: 700;">Definition</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">Named memory container</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="top: 10%; right: 10%;">
+                                    <div style="color: var(--color-concepts); font-weight: 700;">Dynamic Typing</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">No type declaration needed</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="top: 50%; left: 5%;">
+                                    <div style="color: var(--color-examples); font-weight: 700;">Assignment</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">name = value</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="top: 50%; right: 5%;">
+                                    <div style="color: var(--color-warnings); font-weight: 700;">Naming Rules</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">No keywords, no spaces</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="bottom: 15%; left: 15%;">
+                                    <div style="color: var(--color-mastered); font-weight: 700;">Data Types</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">str, int, float, bool</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="bottom: 15%; right: 15%;">
+                                    <div style="color: var(--color-context); font-weight: 700;">Real World</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">Apps, games, banking</div>
+                                </div>
+                                
+                                <div class="mindmap-node" style="bottom: 5%; left: 50%; transform: translateX(-50%);">
+                                    <div style="color: var(--digital-lavender); font-weight: 700;">Best Practices</div>
+                                    <div style="font-size: 0.8rem; margin-top: 0.25rem;">Descriptive names, snake_case</div>
+                                </div>
+                                
+                                <!-- Connection Lines -->
+                                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                                    <line x1="50%" y1="50%" x2="20%" y2="15%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="80%" y2="15%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="15%" y2="55%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="85%" y2="55%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="25%" y2="75%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="75%" y2="75%" stroke="var(--glass-border)" stroke-width="2"/>
+                                    <line x1="50%" y1="50%" x2="50%" y2="85%" stroke="var(--glass-border)" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <!-- OUTLINE VIEW -->
+                        <div class="note-view" id="outlineView">
+                            <div style="margin-bottom: 1.5rem;">
+                                <h2 style="font-family: 'Clash Display', sans-serif; font-size: 1.75rem;">Variables - Detailed Outline</h2>
+                            </div>
+                            
+                            <div class="outline-content">
+                                <div class="outline-h1">I. Introduction to Variables</div>
+                                
+                                <div class="outline-h2">A. What is a Variable?</div>
+                                <div class="outline-text">1. Named container for storing data in memory</div>
+                                <div class="outline-text">2. Values can change (vary) during program execution</div>
+                                <div class="outline-text">3. Analogy: Labeled box where you store information</div>
+                                
+                                <div class="outline-h2">B. Creating Variables</div>
+                                <div class="outline-h3">1. Assignment Statement</div>
+                                <div class="outline-text">• Syntax: <code class="outline-code">variable_name = value</code></div>
+                                <div class="outline-text">• The = operator is the assignment operator</div>
+                                <div class="outline-text">• Reads as "variable_name gets value"</div>
+                                
+                                <div class="outline-h3">2. Examples of Variable Creation</div>
+                                <div class="outline-text">• <code class="outline-code">name = "Kathleen"</code> (string)</div>
+                                <div class="outline-text">• <code class="outline-code">age = 25</code> (integer)</div>
+                                <div class="outline-text">• <code class="outline-code">pi = 3.14159</code> (float)</div>
+                                <div class="outline-text">• <code class="outline-code">is_valid = True</code> (boolean)</div>
+                                
+                                <div class="outline-h2">C. Variable Naming Rules</div>
+                                <div class="outline-h3">1. Valid Names</div>
+                                <div class="outline-text">• Must start with letter or underscore</div>
+                                <div class="outline-text">• Can contain letters, numbers, underscores</div>
+                                <div class="outline-text">• Case-sensitive: Name ≠ name ≠ NAME</div>
+                                
+                                <div class="outline-h3">2. Invalid Names</div>
+                                <div class="outline-text">• Cannot start with number: <code class="outline-code">2nd_place</code> ❌</div>
+                                <div class="outline-text">• No spaces: <code class="outline-code">my variable</code> ❌</div>
+                                <div class="outline-text">• No special characters: <code class="outline-code">my@variable</code> ❌</div>
+                                <div class="outline-text">• No reserved keywords: <code class="outline-code">class</code>, <code class="outline-code">if</code>, <code class="outline-code">for</code> ❌</div>
+                                
+                                <div class="outline-h2">D. Naming Conventions (Best Practices)</div>
+                                <div class="outline-h3">1. snake_case</div>
+                                <div class="outline-text">• All lowercase with underscores</div>
+                                <div class="outline-text">• Example: <code class="outline-code">user_name</code>, <code class="outline-code">total_score</code></div>
+                                
+                                <div class="outline-h3">2. Descriptive Names</div>
+                                <div class="outline-text">• Use meaningful names: <code class="outline-code">customer_age</code> vs <code class="outline-code">ca</code></div>
+                                <div class="outline-text">• Balance: descriptive but not too long</div>
+                                
+                                <div class="outline-h2">E. Dynamic Typing in Python</div>
+                                <div class="outline-h3">1. Type Inference</div>
+                                <div class="outline-text">• Python automatically determines variable type</div>
+                                <div class="outline-text">• No need to declare type explicitly</div>
+                                
+                                <div class="outline-h3">2. Type Flexibility</div>
+                                <div class="outline-text">• Variables can change types: <code class="outline-code">x = 5</code> then <code class="outline-code">x = "hello"</code></div>
+                                <div class="outline-text">• Use <code class="outline-code">type()</code> function to check variable type</div>
+                                
+                                <div class="outline-h2">F. Multiple Assignment</div>
+                                <div class="outline-text">1. Assign same value: <code class="outline-code">a = b = c = 0</code></div>
+                                <div class="outline-text">2. Assign different values: <code class="outline-code">x, y, z = 1, 2, 3</code></div>
+                                
+                                <div class="outline-h2">G. Common Errors and Solutions</div>
+                                <div class="outline-text">1. NameError: Variable used before assignment</div>
+                                <div class="outline-text">2. SyntaxError: Invalid variable name</div>
+                                <div class="outline-text">3. TypeError: Operations on incompatible types</div>
+                                
+                                <div class="outline-h2">H. Real-World Applications</div>
+                                <div class="outline-text">1. Banking: account_balance, transaction_amount</div>
+                                <div class="outline-text">2. E-commerce: cart_total, item_count, price</div>
+                                <div class="outline-text">3. Gaming: player_health, score, level</div>
+                                <div class="outline-text">4. Social Media: username, post_count, likes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- DESTINY MAP -->
+            <section id="destiny" class="section hidden">
+                <div class="destiny-header">
+                    <div class="destiny-mantra">"Be who your younger self needed..."</div>
+                    <div class="destiny-dedication">For Zoë and Kylie 💞💗</div>
+                    <div class="destiny-progress">3%</div>
+                    <div style="color: var(--text-muted); margin-top: 0.5rem;">of Degree Journey Completed</div>
+                </div>
+                
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="font-family: 'Clash Display', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+                        <span style="margin-right: 0.5rem;">⚡</span>Neon Circuit Board Journey
+                    </h3>
+                    <div class="circuit-board">
+                        <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                            <defs>
+                                <linearGradient id="circuitGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#C9B8E8"/>
+                                    <stop offset="50%" style="stop-color:#FF6B6B"/>
+                                    <stop offset="100%" style="stop-color:#4ECDC4"/>
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Circuit Paths -->
+                            <path class="circuit-path active" d="M 100 300 L 200 300 L 200 150 L 300 150" fill="none" stroke-width="3"/>
+                            <path class="circuit-path active" d="M 300 150 L 400 150 L 400 100 L 500 100" fill="none" stroke-width="3"/>
+                            <path class="circuit-path active" d="M 300 150 L 400 150 L 400 200 L 500 200" fill="none" stroke-width="3"/>
+                            <path class="circuit-path" d="M 500 100 L 600 100 L 600 150 L 700 150" fill="none" stroke-width="3"/>
+                            <path class="circuit-path" d="M 500 200 L 600 200 L 600 250 L 700 250" fill="none" stroke-width="3"/>
+                            <path class="circuit-path" d="M 700 150 L 800 150 L 800 300 L 900 300" fill="none" stroke-width="3"/>
+                            <path class="circuit-path" d="M 700 250 L 800 250 L 800 400 L 900 400" fill="none" stroke-width="3"/>
+                            
+                            <!-- Nodes -->
+                            <circle class="circuit-node node-completed" cx="100" cy="300" r="12"/>
+                            <circle class="circuit-node node-completed" cx="300" cy="150" r="12"/>
+                            <circle class="circuit-node node-completed" cx="500" cy="100" r="12"/>
+                            <circle class="circuit-node node-completed" cx="500" cy="200" r="12"/>
+                            <circle class="circuit-node node-current" cx="700" cy="150" r="12"/>
+                            <circle class="circuit-node node-current" cx="700" cy="250" r="12"/>
+                            <circle class="circuit-node node-locked" cx="900" cy="300" r="12"/>
+                            <circle class="circuit-node node-locked" cx="900" cy="400" r="12"/>
+                            
+                            <!-- Labels -->
+                            <text x="100" y="340" text-anchor="middle" fill="var(--text-muted)" font-size="12">START</text>
+                            <text x="300" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="12">PY101</text>
+                            <text x="500" y="80" text-anchor="middle" fill="var(--text-muted)" font-size="12">AAS Year 1</text>
+                            <text x="500" y="240" text-anchor="middle" fill="var(--text-muted)" font-size="12">Core CS</text>
+                            <text x="700" y="120" text-anchor="middle" fill="var(--digital-lavender)" font-size="12">CURRENT</text>
+                            <text x="900" y="340" text-anchor="middle" fill="var(--text-muted)" font-size="12">BS Degree</text>
+                            <text x="900" y="440" text-anchor="middle" fill="var(--text-muted)" font-size="12">AI MASTERY</text>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="font-family: 'Clash Display', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+                        <span style="margin-right: 0.5rem;">🎴</span>Cosmic Tarot Spread
+                    </h3>
+                    <div class="tarot-container">
+                        <div class="tarot-card revealed">
+                            <div class="tarot-face">
+                                <div class="tarot-symbol">🌱</div>
+                                <div class="tarot-title">The Initiate</div>
+                                <div class="tarot-subtitle">Week 1-2 Complete</div>
+                                <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--aurora-green);">✓ Unlocked</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tarot-card revealed">
+                            <div class="tarot-face">
+                                <div class="tarot-symbol">⚡</div>
+                                <div class="tarot-title">The Apprentice</div>
+                                <div class="tarot-subtitle">Week 3-4 Complete</div>
+                                <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--digital-lavender);">🎯 In Progress</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tarot-card">
+                            <div class="tarot-face tarot-back">
+                                <div style="font-size: 3rem; opacity: 0.5;">🔮</div>
+                            </div>
+                            <div class="tarot-face">
+                                <div class="tarot-symbol">🧠</div>
+                                <div class="tarot-title">The Logician</div>
+                                <div class="tarot-subtitle">Functions Mastery</div>
+                                <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">🔒 Locked</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tarot-card">
+                            <div class="tarot-face tarot-back">
+                                <div style="font-size: 3rem; opacity: 0.5;">🔮</div>
+                            </div>
+                            <div class="tarot-face">
+                                <div class="tarot-symbol">👑</div>
+                                <div class="tarot-title">The Architect</div>
+                                <div class="tarot-subtitle">BS Completion</div>
+                                <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">🔒 Locked</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-family: 'Clash Display', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+                        <span style="margin-right: 0.5rem;">🌳</span>RPG Skill Tree
+                    </h3>
+                    <div class="skill-tree-container" id="skillTree">
+                        <!-- Central Root -->
+                        <div class="skill-node unlocked" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <div style="font-size: 1.5rem;">🌟</div>
+                            <div style="font-weight: 700;">Python Fundamentals</div>
+                            <div style="font-size: 0.75rem; color: var(--aurora-green);">100% Mastered</div>
+                        </div>
+                        
+                        <!-- Level 1 Skills -->
+                        <div class="skill-node unlocked" style="top: 20%; left: 50%; transform: translateX(-50%);">
+                            <div style="font-size: 1.2rem;">📝</div>
+                            <div>Variables & Types</div>
+                            <div style="font-size: 0.75rem; color: var(--aurora-green);">✓ Complete</div>
+                        </div>
+                        
+                        <div class="skill-node unlocked" style="top: 35%; left: 20%;">
+                            <div style="font-size: 1.2rem;">🖨️</div>
+                            <div>I/O Operations</div>
+                            <div style="font-size: 0.75rem; color: var(--aurora-green);">✓ Complete</div>
+                        </div>
+                        
+                        <div class="skill-node unlocked" style="top: 35%; right: 20%;">
+                            <div style="font-size: 1.2rem;">🔢</div>
+                            <div>Math Operations</div>
+                            <div style="font-size: 0.75rem; color: var(--aurora-green);">✓ Complete</div>
+                        </div>
+                        
+                        <!-- Level 2 Skills -->
+                        <div class="skill-node unlocked" style="top: 5%; left: 30%;">
+                            <div style="font-size: 1.2rem;">⚡</div>
+                            <div>Functions</div>
+                            <div style="font-size: 0.75rem; color: var(--digital-lavender);">🎯 65%</div>
+                        </div>
+                        
+                        <div class="skill-node" style="top: 5%; right: 30%;">
+                            <div style="font-size: 1.2rem;">🔄</div>
+                            <div>Loops</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">🔒 Locked</div>
+                        </div>
+                        
+                        <div class="skill-node" style="top: 20%; left: 10%;">
+                            <div style="font-size: 1.2rem;">🎯</div>
+                            <div>Conditionals</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">🔒 Locked</div>
+                        </div>
+                        
+                        <div class="skill-node" style="top: 20%; right: 10%;">
+                            <div style="font-size: 1.2rem;">📊</div>
+                            <div>Data Structures</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">🔒 Locked</div>
+                        </div>
+                        
+                        <!-- Connectors -->
+                        <div class="skill-connector active" style="top: 30%; left: 50%; width: 2px; height: 15%; transform: rotate(-90deg);"></div>
+                        <div class="skill-connector active" style="top: 40%; left: 35%; width: 15%; transform: rotate(-30deg);"></div>
+                        <div class="skill-connector active" style="top: 40%; right: 35%; width: 15%; transform: rotate(30deg);"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PROGRESS TEMPLE -->
+            <section id="progress" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📊</span>Progress Temple</h2>
+                </div>
+                
+                <div class="temple-grid">
+                    <div class="temple-card">
+                        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>⚡</span> Quantum XP
+                        </h3>
+                        <div style="text-align: center; margin: 2rem 0;">
+                            <div style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--digital-lavender), var(--aurora-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                Level 3
+                            </div>
+                            <div style="font-size: 1.25rem; color: var(--text-muted); margin-top: 0.5rem;">Syntax Seeker</div>
+                        </div>
+                        <div class="xp-bar-container" style="margin: 1rem 0;">
+                            <div class="xp-bar-fill" style="width: 65%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-muted);">
+                            <span>650 XP</span>
+                            <span>1000 XP for Level 4</span>
+                        </div>
+                    </div>
+                    
+                    <div class="temple-card">
+                        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🔥</span> Sacred Streak
+                        </h3>
+                        <div style="text-align: center; margin: 2rem 0;">
+                            <div style="font-size: 4rem; animation: flameFlicker 1s ease-in-out infinite alternate;">🔥</div>
+                            <div style="font-size: 3rem; font-weight: 800; color: var(--neon-coral); margin-top: 0.5rem;">7 Days</div>
+                            <div style="color: var(--text-muted); margin-top: 0.5rem;">Personal Best: 12 Days</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; margin-top: 1.5rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 700;">7</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Current</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 700;">12</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Best</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 700;">45</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Total</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="temple-card" style="grid-column: span 2;">
+                        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🔥</span> Study Heatmap
+                        </h3>
+                        <div class="heatmap-grid" id="heatmapGrid">
+                            <!-- Generated by JS -->
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted);">
+                            <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 10px; height: 10px; background: var(--bg-tertiary); border-radius: 2px;"></span> No activity</span>
+                            <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 10px; height: 10px; background: rgba(201, 184, 232, 0.3); border-radius: 2px;"></span> Light</span>
+                            <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 10px; height: 10px; background: rgba(201, 184, 232, 0.7); border-radius: 2px;"></span> Medium</span>
+                            <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 10px; height: 10px; background: var(--digital-lavender); border-radius: 2px;"></span> Intense</span>
+                        </div>
+                    </div>
+                    
+                    <div class="temple-card" style="grid-column: span 2;">
+                        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🏆</span> Digital Stamp Collection
+                        </h3>
+                        <div class="stamp-collection" id="stampCollection">
+                            <div class="stamp unlocked" title="First Code">👋</div>
+                            <div class="stamp unlocked" title="Hello World">🌍</div>
+                            <div class="stamp unlocked" title="Variable Master">📦</div>
+                            <div class="stamp unlocked" title="Math Whiz">🔢</div>
+                            <div class="stamp unlocked" title="Week Warrior">📅</div>
+                            <div class="stamp unlocked" title="Streak Starter">🔥</div>
+                            <div class="stamp" title="Function Guru">⚡</div>
+                            <div class="stamp" title="Loop Legend">🔄</div>
+                            <div class="stamp" title="Data Diva">📊</div>
+                            <div class="stamp" title="Quiz Champion">🏆</div>
+                            <div class="stamp" title="Note Ninja">📝</div>
+                            <div class="stamp" title="Oracle Seeker">🔮</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FLASHCARDS -->
+            <section id="flashcards" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">🗂️</span>Flashcard Mastery</h2>
+                </div>
+                
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="display: inline-flex; gap: 1rem; margin-bottom: 1rem;">
+                        <button class="quick-action-btn active" style="background: rgba(201, 184, 232, 0.3);">Week 1</button>
+                        <button class="quick-action-btn">Week 2</button>
+                        <button class="quick-action-btn">Week 3</button>
+                        <button class="quick-action-btn">Week 4</button>
+                    </div>
+                    <div style="color: var(--text-muted);">Deck: Python Fundamentals • 24 cards • Due: 12</div>
+                </div>
+                
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-face flashcard-front">
+                            <div style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">DEFINITION</div>
+                            <div class="flashcard-question">What is a variable in Python?</div>
+                            <div class="flashcard-hint">Click to reveal answer ✨</div>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <div style="font-size: 1rem; color: var(--aurora-green); margin-bottom: 1rem;">ANSWER</div>
+                            <div class="flashcard-answer">A named container that stores data in memory</div>
+                            <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 215, 0, 0.1); border-radius: 8px; font-size: 0.9rem;">
+                                <strong>💡 Memory Tip:</strong> Think of it as a labeled box where you can store values that can change (vary) during program execution.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard-controls">
+                    <button class="control-btn btn-fail" onclick="nextCard(false)">😅 Need Practice</button>
+                    <button class="control-btn btn-success" onclick="nextCard(true)">✨ Got It!</button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+                    Card 5 of 24 • Session progress: 21%
+                </div>
+            </section>
+            
+            <!-- ORACLE CHAT -->
+            <section id="oracle" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">💬</span>Oracle Chat</h2>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-avatar">🔮</div>
+                        <div>
+                            <div style="font-weight: 700;">The Oracle</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted);">Kathleen's AI Learning Intelligence</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message oracle">
+                            <div>Greetings, Kathleen! 👑 I am The Oracle, your cosmic coding companion. I know your full curriculum and current progress through PY101. Ask me anything about Python, and I shall illuminate the path! ✨</div>
+                        </div>
+                        <div class="message user">
+                            <div>What's the difference between = and == in Python?</div>
+                        </div>
+                        <div class="message oracle">
+                            <div><strong>Great question!</strong> <br><br>🟣 <strong>=</strong> is the <strong>assignment operator</strong> - it puts a value into a variable<br>🟢 <strong>==</strong> is the <strong>comparison operator</strong> - it checks if two values are equal<br><br>Example:<br><code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; border-radius: 4px;">x = 5</code> (stores 5 in x)<br><code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; border-radius: 4px;">x == 5</code> (returns True if x equals 5)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-prompts">
+                        <div class="quick-prompt" onclick="sendQuickPrompt('Explain variables')">Explain variables</div>
+                        <div class="quick-prompt" onclick="sendQuickPrompt('Give me an example')">Give me an example</div>
+                        <div class="quick-prompt" onclick="sendQuickPrompt('Quiz me on loops')">Quiz me on loops</div>
+                        <div class="quick-prompt" onclick="sendQuickPrompt('What should I review?')">What should I review?</div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ask the Oracle anything..." onkeypress="handleChatKeypress(event)">
+                        <button class="chat-send" onclick="sendMessage()">➤</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- REFLECTION LOUNGE -->
+            <section id="reflection" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">🪞</span>Reflection Lounge</h2>
+                </div>
+                
+                <div class="reflection-container">
+                    <div style="margin-bottom: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(201, 184, 232, 0.1), rgba(255, 107, 107, 0.05)); border-radius: 16px; border-left: 4px solid var(--digital-lavender);">
+                        <div style="font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-style: italic; color: var(--digital-lavender);">
+                            "Reflection is the lamp of the heart. If it departs, the heart has no light."
+                        </div>
+                        <div style="margin-top: 0.5rem; color: var(--text-muted);">— Your sacred space for growth</div>
+                    </div>
+                    
+                    <div class="prompt-card">
+                        <div class="prompt-question">What clicked for you this week? What concept finally made sense?</div>
+                        <textarea class="reflection-textarea" placeholder="Take a moment to celebrate your wins..."></textarea>
+                        <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.875rem;">Week 1 Reflection • March 12, 2026</div>
+                    </div>
+                    
+                    <div class="prompt-card">
+                        <div class="prompt-question">What concept needs more time? Where do you feel uncertain?</div>
+                        <textarea class="reflection-textarea" placeholder="Be honest with yourself. This is your private space..."></textarea>
+                        <div class="mood-tracker">
+                            <span class="mood-option" onclick="selectMood(this)">😰</span>
+                            <span class="mood-option" onclick="selectMood(this)">😕</span>
+                            <span class="mood-option" onclick="selectMood(this)">😐</span>
+                            <span class="mood-option" onclick="selectMood(this)">🙂</span>
+                            <span class="mood-option" onclick="selectMood(this)">🤩</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prompt-card">
+                        <div class="prompt-question">How did you grow this week? What would you tell yourself at the start of this week?</div>
+                        <textarea class="reflection-textarea" placeholder="Honor your journey, Kathleen..."></textarea>
+                    </div>
+                    
+                    <div class="prompt-card">
+                        <div class="prompt-question">What are you grateful for in this learning journey?</div>
+                        <textarea class="reflection-textarea" placeholder="For Zoë, for Kylie, for yourself..."></textarea>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="start-btn" onclick="saveReflection()">Save Reflection ✨</button>
+                    </div>
+                </div>
+            </section>
+            <!-- COURSES SECTION -->
+            <section id="courses" class="section hidden">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📚</span>My Courses</h2>
+                </div>
+                
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-code">PY101</div>
+                            <div class="course-name">Introduction to Python Programming</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span>Progress</span>
+                                <span style="color: var(--digital-lavender); font-weight: 700;">35%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span>📅 Week 1 of 4</span>
+                            <span>✓ 3 of 8 lessons</span>
+                            <span>⏱️ 12 hours total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card" style="opacity: 0.6;">
+                        <div class="course-header" style="background: linear-gradient(135deg, rgba(107, 140, 232, 0.2), rgba(0,0,0,0.3));">
+                            <div class="course-code">PY102</div>
+                            <div class="course-name">Data Structures & Algorithms</div>
+                            <div style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">🔒 Locked - Complete PY101 first</div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span>Progress</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span>📅 8 weeks</span>
+                            <span>⏱️ 24 hours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card" style="opacity: 0.6;">
+                        <div class="course-header
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Navigation Logic
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.section');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const sectionId = item.getAttribute('data-section');
+            if (!sectionId) return;
+
+            // Update active nav item
+            navItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            // Show target section
+            sections.forEach(s => {
+                s.classList.add('hidden');
+                s.classList.remove('active');
+            });
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('active');
+                targetSection.classList.add('fade-in');
+            }
+        });
+    });
+
+    // 2. Theme Toggle Logic
+    const modeToggle = document.getElementById('modeToggle');
+    if (modeToggle) {
+        modeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+        });
+    }
+
+    // 3. Clock / Date Logic
+    function updateClock() {
+        const dateElement = document.getElementById('currentDate');
+        if (dateElement) {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 4. Flashcard Logic
+    window.flipCard = function() {
+        const card = document.getElementById('flashcard');
+        if (card) card.classList.toggle('flipped');
+    };
+
+    window.nextCard = function(success) {
+        const card = document.getElementById('flashcard');
+        if (card) {
+            card.classList.remove('flipped');
+            // In a real app, we'd load the next card data here
+            console.log('Next card, success:', success);
+        }
+    };
+
+    // 5. Star Field Generation
+    const starField = document.getElementById('starField');
+    if (starField) {
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starField.appendChild(star);
+        }
+    }
+});
+
+function startLesson() {
+    alert('Launching your learning journey, Kathleen! ✨');
+}
+
+function selectMood(el) {
+    document.querySelectorAll('.mood-option').forEach(m => m.style.transform = 'scale(1)');
+    el.style.transform = 'scale(1.5)';
+}
+
+function saveReflection() {
+    alert('Reflection saved to your cosmic journal. 🌌');
+}
+</script>
+</body></html>
